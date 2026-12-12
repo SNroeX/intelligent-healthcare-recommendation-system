@@ -8,13 +8,15 @@ from datetime import datetime
 # Ensure parent directory is in sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from database.db_manager import DB_PATH, get_db_connection
+from database.db_manager import DB_PATH, get_db_connection, init_db, seed_database
 from ml_engine.data_mining import DiseaseClassifier, AprioriRuleMiner, PatientClusterer
 from ml_engine.recommender import CDSSRecommender
 from ml_engine.prognostic_simulator import PrognosticRiskSimulator
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
 CORS(app)
+init_db()
+seed_database(force_reseed=False)
 
 # Initialize ML Engines
 recommender_engine = CDSSRecommender()
